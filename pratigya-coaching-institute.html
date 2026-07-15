@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratigya Coaching Institute — Dwarikapuri, Ballia</title>
+<meta name="description" content="Pratigya Coaching Institute, Dwarikapuri, Ballia — Classes 6-12, JEE, NEET, CUET, SSC & Banking. Your Success, Our Commitment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --surface:#131826;
+    --surface-2:#181f30;
+    --line:#242c3d;
+    --text:#E9ECF1;
+    --muted:#8B93A7;
+    --saffron:#F2994A;
+    --green:#27AE60;
+    --blue:#2F80ED;
+    --red:#EB5757;
+    --radius:2px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif; font-weight:700; margin:0 0 .5rem; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--saffron); display:flex; align-items:center; gap:8px; margin-bottom:.6rem;
+  }
+  .eyebrow::before{content:""; width:18px; height:1px; background:var(--saffron); display:inline-block;}
+
+  /* ---------- perforation / marksheet motif ---------- */
+  .tear{
+    position:relative; height:1px; margin:0; border:none;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+  }
+  .punch-row{position:relative;}
+  .punch-row::before, .punch-row::after{
+    content:""; position:absolute; top:50%; width:14px; height:14px; border-radius:50%;
+    background:var(--ink); border:1px solid var(--line); transform:translateY(-50%); z-index:2;
+  }
+  .punch-row::before{left:-7px;}
+  .punch-row::after{right:-7px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(11,14,20,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px;}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; cursor:pointer;}
+  .seal{
+    width:42px; height:42px; border-radius:50%; border:2px solid var(--saffron); position:relative; flex:none;
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:900; font-size:1.1rem;
+    color:var(--saffron); background:radial-gradient(circle at 30% 30%, rgba(242,153,74,.15), transparent 70%);
+  }
+  .seal::after{
+    content:""; position:absolute; inset:5px; border:1px dashed rgba(242,153,74,.5); border-radius:50%;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text b{display:block; font-family:'Fraunces',serif; font-size:1.02rem; font-weight:700;}
+  .brand-text span{font-size:.68rem; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; font-family:'IBM Plex Mono',monospace;}
+
+  nav.links{display:flex; gap:2px; flex-wrap:wrap;}
+  nav.links button{
+    background:none; border:none; color:var(--muted); font-family:'IBM Plex Sans',sans-serif; font-size:.86rem;
+    padding:8px 12px; cursor:pointer; border-radius:var(--radius); transition:.15s;
+  }
+  nav.links button:hover{color:var(--text);}
+  nav.links button.active{color:var(--text); background:var(--surface); box-shadow:inset 0 -2px 0 var(--saffron);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); color:var(--text); padding:8px 10px; border-radius:var(--radius); cursor:pointer;}
+
+  @media (max-width:980px){
+    nav.links{position:fixed; top:72px; left:0; right:0; background:var(--ink); border-bottom:1px solid var(--line); flex-direction:column; padding:8px 16px 16px; display:none;}
+    nav.links.open{display:flex;}
+    nav.links button{text-align:left; width:100%;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:.9rem;
+    padding:13px 22px; border-radius:var(--radius); cursor:pointer; border:1px solid transparent; text-decoration:none; transition:.15s;
+  }
+  .btn-primary{background:var(--saffron); color:#181206;}
+  .btn-primary:hover{background:#ffab5e;}
+  .btn-ghost{border-color:var(--line); color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--muted);}
+  .btn-green{background:var(--green); color:#06180d;}
+  .btn-green:hover{background:#33c56e;}
+
+  /* ---------- page mgmt ---------- */
+  .page{display:none;}
+  .page.active{display:block; animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  section{padding:88px 0;}
+  section.tight{padding:56px 0;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head p{color:var(--muted);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:72px 0 64px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 400px at 85% -10%, rgba(47,128,237,.18), transparent 60%),
+      radial-gradient(600px 380px at -10% 90%, rgba(39,174,96,.14), transparent 60%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{font-size:clamp(2.2rem, 5vw, 3.4rem); line-height:1.08;}
+  .hero .lede{color:var(--muted); font-size:1.05rem; max-width:52ch; margin:18px 0 30px;}
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap;}
+  .admit-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px;
+    position:relative;
+  }
+  .admit-card .tear{margin:16px -24px;}
+  .admit-card .kv{display:flex; justify-content:space-between; font-size:.86rem; padding:6px 0; border-bottom:1px dotted var(--line);}
+  .admit-card .kv span:first-child{color:var(--muted);}
+  .admit-card .kv:last-of-type{border-bottom:none;}
+  .admit-card .stamp{
+    position:absolute; top:20px; right:20px; width:64px; height:64px; border-radius:50%; border:2px solid var(--red);
+    color:var(--red); font-family:'IBM Plex Mono',monospace; font-size:.62rem; text-align:center; display:flex; align-items:center; justify-content:center;
+    transform:rotate(-12deg); letter-spacing:.05em; line-height:1.1; opacity:.85;
+  }
+
+  /* ---------- cards / grids ---------- */
+  .grid{display:grid; gap:20px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:900px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; transition:.2s;}
+  .card:hover{border-color:var(--saffron); transform:translateY(-3px);}
+  .card .icon{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.05rem; margin-bottom:14px;}
+  .card h3{font-size:1.05rem; margin-bottom:6px;}
+  .card p{color:var(--muted); font-size:.9rem; margin:0;}
+
+  .roll-no{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--muted); letter-spacing:.06em;}
+
+  .course-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;}
+  .course-card .top{padding:22px 22px 0;}
+  .course-card .top .roll-no{margin-bottom:10px; display:block;}
+  .course-card h3{font-size:1.15rem;}
+  .course-card p{color:var(--muted); font-size:.88rem;}
+  .course-card .meta{display:flex; gap:0; margin:16px 0 0; border-top:1px dashed var(--line);}
+  .course-card .meta div{flex:1; padding:12px 0; text-align:center; border-right:1px dashed var(--line);}
+  .course-card .meta div:last-child{border-right:none;}
+  .course-card .meta small{display:block; color:var(--muted); font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; font-family:'IBM Plex Mono',monospace;}
+  .course-card .meta strong{font-family:'IBM Plex Mono',monospace; font-size:.92rem;}
+  .course-card .foot{padding:16px 22px 22px;}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--surface); padding:32px 20px; text-align:center;}
+  .stat .num{font-family:'IBM Plex Mono',monospace; font-size:2rem; font-weight:600; color:var(--saffron);}
+  .stat .lbl{color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; margin-top:6px;}
+
+  .director-card{display:grid; grid-template-columns:180px 1fr; gap:28px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:30px; align-items:center;}
+  @media (max-width:700px){.director-card{grid-template-columns:1fr; text-align:center;}}
+  .director-photo{width:100%; aspect-ratio:1; border-radius:50%; background:var(--surface-2); border:1px dashed var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.72rem; text-align:center; font-family:'IBM Plex Mono',monospace;}
+  .director-card blockquote{margin:0 0 10px; font-family:'Fraunces',serif; font-size:1.15rem; font-style:italic; color:var(--text);}
+  .director-card .name{font-weight:600; color:var(--saffron);}
+
+  .tagline-band{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:36px 0; text-align:center;}
+  .tagline-band p{font-family:'Fraunces',serif; font-size:1.4rem; font-weight:600; margin:0;}
+  .tagline-band .eyebrow{justify-content:center;}
+  .tagline-band .eyebrow::before{display:none;}
+
+  /* faculty */
+  .faculty-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; text-align:center;}
+  .avatar-slot{width:88px; height:88px; margin:0 auto 14px; border-radius:50%; border:1px dashed var(--line); background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:1.6rem;}
+  .faculty-card h3{font-size:.98rem; margin-bottom:2px;}
+  .faculty-card .subject{color:var(--saffron); font-size:.8rem; margin-bottom:8px; font-family:'IBM Plex Mono',monospace;}
+  .faculty-card .meta-line{font-size:.78rem; color:var(--muted);}
+  .faculty-note{
+    grid-column:1/-1; border:1px dashed var(--line); border-radius:var(--radius); padding:16px 20px; color:var(--muted); font-size:.85rem; text-align:center;
+  }
+
+  /* results */
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;}
+  .filter-row button{
+    background:var(--surface); border:1px solid var(--line); color:var(--muted); padding:8px 16px; border-radius:20px; font-size:.8rem; cursor:pointer; font-family:'IBM Plex Sans';
+  }
+  .filter-row button.active{color:#181206; background:var(--saffron); border-color:var(--saffron);}
+  .topper-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; text-align:center; position:relative;}
+  .topper-card .rank-badge{
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--red); color:#fff; font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem; padding:3px 10px; border-radius:20px; letter-spacing:.04em;
+  }
+  .topper-card .avatar-slot{margin-top:6px;}
+  .topper-card h3{font-size:.98rem; margin-bottom:2px;}
+  .topper-card .marks{font-family:'IBM Plex Mono',monospace; color:var(--green); font-size:1.15rem; font-weight:600; margin:8px 0 2px;}
+  .topper-card .cls{color:var(--muted); font-size:.78rem;}
+
+  /* gallery */
+  .gal-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px;}
+  .gal-tabs button{background:var(--surface); border:1px solid var(--line); color:var(--muted); padding:8px 16px; border-radius:var(--radius); font-size:.8rem; cursor:pointer;}
+  .gal-tabs button.active{color:var(--text); border-color:var(--saffron); box-shadow:inset 0 -2px 0 var(--saffron);}
+  .masonry{columns:4 220px; gap:14px;}
+  @media (max-width:700px){.masonry{columns:2 160px;}}
+  .gal-tile{
+    break-inside:avoid; margin-bottom:14px; border-radius:var(--radius); border:1px solid var(--line); overflow:hidden; cursor:zoom-in;
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:.7rem; text-align:center; padding:10px;
+  }
+  .gal-tile span{opacity:.7;}
+  .lightbox{
+    position:fixed; inset:0; background:rgba(6,7,10,.92); z-index:100; display:none; align-items:center; justify-content:center; padding:40px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox .box{background:var(--surface); border:1px solid var(--line); max-width:520px; padding:40px; text-align:center; border-radius:var(--radius);}
+  .lightbox button.close{margin-top:20px;}
+
+  /* blog */
+  .blog-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; gap:10px;}
+  .blog-card .tag{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--blue); text-transform:uppercase; letter-spacing:.06em;}
+  .blog-card h3{font-size:1.05rem;}
+  .blog-card p{color:var(--muted); font-size:.86rem; margin:0;}
+  .blog-card .date{color:var(--muted); font-size:.72rem; font-family:'IBM Plex Mono',monospace; margin-top:auto;}
+
+  /* contact / forms */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+  .info-line{display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px dotted var(--line);}
+  .info-line .lbl{width:90px; flex:none; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace; padding-top:2px;}
+  .map-slot{margin-top:24px; border:1px dashed var(--line); border-radius:var(--radius); height:200px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.82rem; text-align:center; padding:20px;}
+
+  form{display:grid; gap:16px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:600px){.form-row{grid-template-columns:1fr;}}
+  label{display:block; font-size:.78rem; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace;}
+  input, select, textarea{
+    width:100%; background:var(--surface); border:1px solid var(--line); color:var(--text); padding:12px 14px; border-radius:var(--radius);
+    font-family:'IBM Plex Sans',sans-serif; font-size:.92rem;
+  }
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--saffron); outline-offset:1px; border-color:var(--saffron);}
+  textarea{resize:vertical; min-height:90px;}
+  .success-msg{
+    display:none; background:rgba(39,174,96,.12); border:1px solid var(--green); color:var(--green); padding:16px 18px; border-radius:var(--radius); font-size:.9rem;
+  }
+  .success-msg.show{display:block;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line); padding:48px 0 28px; margin-top:40px;}
+  .foot-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px;}
+  @media (max-width:700px){.foot-grid{grid-template-columns:1fr;}}
+  footer h4{font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-family:'IBM Plex Sans'; font-weight:600;}
+  footer ul{list-style:none; margin:0; padding:0;}
+  footer li{margin-bottom:8px;}
+  footer li button{background:none; border:none; color:var(--muted); font-size:.86rem; cursor:pointer; padding:0; font-family:'IBM Plex Sans';}
+  footer li button:hover{color:var(--saffron);}
+  .foot-bottom{margin-top:36px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:.78rem;}
+
+  /* floating buttons */
+  .fab-wa{
+    position:fixed; bottom:24px; right:24px; z-index:60; background:var(--green); color:#06180d; width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); font-size:1.5rem;
+  }
+  .fab-top{
+    position:fixed; bottom:24px; left:24px; z-index:60; background:var(--surface); border:1px solid var(--line); color:var(--text); width:44px; height:44px;
+    border-radius:50%; display:none; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .fab-top.show{display:flex;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-inner">
+    <a class="brand" data-nav="home">
+      <div class="seal">P</div>
+      <div class="brand-text">
+        <b>Pratigya Coaching</b>
+        <span>Institute · Ballia</span>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle">Menu</button>
+    <nav class="links" id="navLinks">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="about">About</button>
+      <button data-nav="courses">Courses</button>
+      <button data-nav="faculty">Faculty</button>
+      <button data-nav="results">Results</button>
+      <button data-nav="gallery">Gallery</button>
+      <button data-nav="blog">Blog</button>
+      <button data-nav="contact">Contact</button>
+      <button data-nav="admission" style="color:var(--saffron);">Apply Now</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <div class="eyebrow">Dwarikapuri · Ballia, Uttar Pradesh</div>
+        <h1>Shape your future with excellence.</h1>
+        <p class="lede">Pratigya Coaching Institute is the trusted destination in Ballia for school foundation, board exams, and competitive exam preparation — from Class 6 all the way to JEE, NEET, CUET, SSC and Banking.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" data-nav="admission">Book Demo Class</button>
+          <button class="btn btn-ghost" data-nav="contact">Contact Us</button>
+        </div>
+      </div>
+      <div class="admit-card reveal in">
+        <div class="stamp">PRATIGYA<br>VERIFIED</div>
+        <div class="eyebrow">Institute Card</div>
+        <div class="kv"><span>Name</span><span>Pratigya Coaching Institute</span></div>
+        <div class="kv"><span>Director</span><span>R.P Singh</span></div>
+        <div class="kv"><span>Location</span><span>Dwarikapuri, Ballia</span></div>
+        <hr class="tear">
+        <div class="kv"><span>Classes</span><span>6–8 · 9–10 · 11–12</span></div>
+        <div class="kv"><span>Competitive</span><span>JEE · NEET · CUET · SSC</span></div>
+        <div class="kv"><span>Mode</span><span>Offline, Classroom</span></div>
+        <hr class="tear">
+        <div class="kv"><span>Contact</span><span>+91 91198 48601</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tagline-band">
+    <div class="wrap">
+      <div class="eyebrow">Our Motto</div>
+      <p>"Your Success, Our Commitment."</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Why Pratigya</div>
+        <h2>Built around discipline and attention, not just a syllabus.</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon" style="background:rgba(47,128,237,.15); color:var(--blue);">01</div>
+          <h3>Experienced Faculty</h3>
+          <p>Subject teachers focused on concept clarity, not just completing chapters.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(242,153,74,.15); color:var(--saffron);">02</div>
+          <h3>Personalised Attention</h3>
+          <p>Small classroom groups so every student is actually noticed, not just enrolled.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(39,174,96,.15); color:var(--green);">03</div>
+          <h3>Offline Classroom Learning</h3>
+          <p>Direct, in-person teaching at our Dwarikapuri centre — no distracted screen time.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(235,87,87,.15); color:var(--red);">04</div>
+          <h3>Regular Test Series</h3>
+          <p>Frequent tests that mirror board and entrance patterns, with performance tracking.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(47,128,237,.15); color:var(--blue);">05</div>
+          <h3>Affordable Fee Structure</h3>
+          <p>Serious preparation shouldn't need a serious budget. Fee details shared on enquiry.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(242,153,74,.15); color:var(--saffron);">06</div>
+          <h3>Career Counselling</h3>
+          <p>Guidance on stream, course, and exam choices — not just marks, but direction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Programmes</div>
+        <h2>Every stage, one institute.</h2>
+      </div>
+      <div class="grid grid-4" id="courseHomePreview"></div>
+      <div style="text-align:center; margin-top:32px;">
+        <button class="btn btn-ghost" data-nav="courses">View All Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">From the Director's Desk</div>
+        <h2>A word from R.P Singh</h2>
+      </div>
+      <div class="director-card">
+        <div class="director-photo mono">DIRECTOR<br>PHOTO</div>
+        <div>
+          <blockquote>"Education is the key to success. At Pratigya Coaching Institute, our mission is to guide every student toward academic excellence and a bright future."</blockquote>
+          <div class="name">R.P Singh</div>
+          <div class="roll-no">Founder &amp; Director, Pratigya Coaching Institute</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num" data-count="1000">0</div><div class="lbl">Students Guided</div></div>
+        <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">Courses Offered</div></div>
+        <div class="stat"><div class="num" data-count="15">0</div><div class="lbl">Faculty Members</div></div>
+        <div class="stat"><div class="num" data-count="52">0</div><div class="lbl">Tests Per Year</div></div>
+      </div>
+      <p style="text-align:center; color:var(--muted); font-size:.78rem; margin-top:14px;">Figures shown are indicative — update with actuals once available.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="page-about">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">About Us</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem); max-width:20ch;">A coaching institute built on discipline, concepts, and attention.</h1>
+      <p style="color:var(--muted); max-width:65ch; font-size:1.02rem;">Pratigya Coaching Institute, located in Dwarikapuri, Ballia, is dedicated to providing quality education and dependable guidance for school and competitive examinations. We believe strong fundamentals and consistent practice matter more than shortcuts — every student is tracked, tested, and taught with individual attention.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid grid-3">
+      <div class="card">
+        <div class="icon" style="background:rgba(47,128,237,.15); color:var(--blue);">◎</div>
+        <h3>Our Vision</h3>
+        <p>To be the most trusted name for school and competitive exam preparation in Ballia and its surrounding region.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:rgba(242,153,74,.15); color:var(--saffron);">◈</div>
+        <h3>Our Mission</h3>
+        <p>To build strong concepts, disciplined study habits, and confident exam temperament in every student who walks in.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:rgba(39,174,96,.15); color:var(--green);">◆</div>
+        <h3>Our Values</h3>
+        <p>Discipline, honesty in feedback, individual attention, and results that are earned through practice — not promised on a poster.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap admit-card" style="max-width:640px;">
+      <div class="eyebrow">Institute Record</div>
+      <div class="kv"><span>Full Name</span><span>Pratigya Coaching Institute</span></div>
+      <div class="kv"><span>Director</span><span>R.P Singh</span></div>
+      <div class="kv"><span>Address</span><span>Dwarikapuri, Ballia, Uttar Pradesh</span></div>
+      <div class="kv"><span>Phone</span><span>+91 91198 48601</span></div>
+      <div class="kv"><span>Mode of Teaching</span><span>Offline / Classroom</span></div>
+      <div class="kv"><span>Motto</span><span>Your Success, Our Commitment</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COURSES ================= -->
+<div class="page" id="page-courses">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Courses</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Foundation to final exam — one roadmap.</h1>
+      <p style="color:var(--muted); max-width:60ch;">Duration, eligibility and fee shown below are placeholders — replace with your actual batch details before launch.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid grid-3" id="coursesFull"></div>
+  </section>
+</div>
+
+<!-- ================= FACULTY ================= -->
+<div class="page" id="page-faculty">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Faculty</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Teachers behind the results.</h1>
+      <p style="color:var(--muted); max-width:60ch;">Faculty details haven't been finalised yet. The cards below are ready-made slots — drop in photo, name, subject, qualification and experience for each teacher when ready.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid grid-4" id="facultyGrid"></div>
+  </section>
+</div>
+
+<!-- ================= RESULTS ================= -->
+<div class="page" id="page-results">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Results &amp; Toppers</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">The scoreboard.</h1>
+      <p style="color:var(--muted); max-width:60ch;">Sample layout below — swap in real topper names, photos, marks and ranks once each result season is declared.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="filter-row" id="resultFilters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="board">Board Exams</button>
+        <button data-filter="jee">JEE</button>
+        <button data-filter="neet">NEET</button>
+        <button data-filter="cuet">CUET</button>
+      </div>
+      <div class="grid grid-4" id="topperGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="page" id="page-gallery">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Gallery</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Inside the institute.</h1>
+      <p style="color:var(--muted); max-width:60ch;">Tiles are empty slots — upload real campus, classroom, and event photos to fill them in.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="gal-tabs" id="galTabs">
+        <button class="active" data-cat="all">All</button>
+        <button data-cat="campus">Campus</button>
+        <button data-cat="classroom">Classroom</button>
+        <button data-cat="events">Events</button>
+        <button data-cat="activities">Activities</button>
+      </div>
+      <div class="masonry" id="galGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BLOG ================= -->
+<div class="page" id="page-blog">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Blog &amp; News</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Announcements &amp; updates.</h1>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid grid-3" id="blogGrid"></div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Contact Us</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Come find us in Dwarikapuri.</h1>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="info-line"><div class="lbl">Address</div><div>Dwarikapuri, Ballia, Uttar Pradesh, India</div></div>
+        <div class="info-line"><div class="lbl">Phone</div><div>+91 91198 48601</div></div>
+        <div class="info-line"><div class="lbl">WhatsApp</div><div><a href="https://wa.me/919119848601" target="_blank" rel="noopener">+91 91198 48601</a></div></div>
+        <div class="info-line"><div class="lbl">Hours</div><div>Batch timings shared on enquiry.</div></div>
+        <div class="map-slot">Google Maps embed goes here once the location link is available.</div>
+      </div>
+      <div>
+        <form id="contactForm">
+          <div class="form-row">
+            <div><label for="cName">Name</label><input id="cName" required></div>
+            <div><label for="cPhone">Phone</label><input id="cPhone" required></div>
+          </div>
+          <div><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="What would you like to ask?"></textarea></div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div class="success-msg" id="contactSuccess">Message noted. We'll reach out on the number you've shared — for anything urgent, call or WhatsApp us directly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ADMISSION ================= -->
+<div class="page" id="page-admission">
+  <section style="padding-top:56px;">
+    <div class="wrap">
+      <div class="eyebrow">Online Admission</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Apply to Pratigya Coaching Institute.</h1>
+      <p style="color:var(--muted); max-width:60ch;">Fill the form below. This is a static form for now — connect it to a form backend or hosting service before going live to receive real submissions.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap" style="max-width:760px;">
+      <form id="admissionForm">
+        <div class="form-row">
+          <div><label for="aStudent">Student Name</label><input id="aStudent" required></div>
+          <div><label for="aFather">Father's Name</label><input id="aFather" required></div>
+        </div>
+        <div class="form-row">
+          <div><label for="aMother">Mother's Name</label><input id="aMother"></div>
+          <div><label for="aMobile">Mobile Number</label><input id="aMobile" type="tel" required></div>
+        </div>
+        <div class="form-row">
+          <div><label for="aWhatsapp">WhatsApp Number</label><input id="aWhatsapp" type="tel"></div>
+          <div><label for="aEmail">Email</label><input id="aEmail" type="email"></div>
+        </div>
+        <div><label for="aAddress">Address</label><input id="aAddress"></div>
+        <div><label for="aSchool">School Name</label><input id="aSchool"></div>
+        <div class="form-row">
+          <div>
+            <label for="aClass">Class</label>
+            <select id="aClass" required>
+              <option value="">Select class</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option>
+              <option>Class 11</option><option>Class 12</option>
+            </select>
+          </div>
+          <div>
+            <label for="aCourse">Course</label>
+            <select id="aCourse" required>
+              <option value="">Select course</option>
+              <option>Foundation (6–8)</option>
+              <option>Board Preparation (9–10)</option>
+              <option>Science / Commerce (11–12)</option>
+              <option>JEE</option><option>NEET</option><option>CUET</option>
+              <option>SSC</option><option>Banking</option>
+              <option>Other Competitive Exam</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="aMsg">Message</label><textarea id="aMsg" placeholder="Anything specific we should know?"></textarea></div>
+        <button type="submit" class="btn btn-green">Apply Now</button>
+        <div class="success-msg" id="admissionSuccess">Application received. Our team will call you shortly to confirm your batch and schedule a demo class.</div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:12px;">
+        <div class="seal">P</div>
+        <div class="brand-text"><b>Pratigya Coaching Institute</b><span>Your Success, Our Commitment</span></div>
+      </div>
+      <p style="color:var(--muted); font-size:.86rem; max-width:38ch;">Dwarikapuri, Ballia, Uttar Pradesh — Classes 6–12, JEE, NEET, CUET, SSC &amp; Banking preparation, taught offline with individual attention.</p>
+    </div>
+    <div>
+      <h4>Institute</h4>
+      <ul>
+        <li><button data-nav="about">About Us</button></li>
+        <li><button data-nav="courses">Courses</button></li>
+        <li><button data-nav="faculty">Faculty</button></li>
+        <li><button data-nav="results">Results</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get In Touch</h4>
+      <ul>
+        <li><button data-nav="contact">Contact Us</button></li>
+        <li><button data-nav="admission">Apply Now</button></li>
+        <li>+91 91198 48601</li>
+        <li>Dwarikapuri, Ballia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Pratigya Coaching Institute. All rights reserved.</span>
+    <span>Director: R.P Singh</span>
+  </div>
+</footer>
+
+<a class="fab-wa" href="https://wa.me/919119848601" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<div class="fab-top" id="fabTop" aria-label="Back to top">↑</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="box">
+    <div class="eyebrow" id="lbCat" style="justify-content:center;">Gallery</div>
+    <h3 id="lbTitle">Photo slot</h3>
+    <p style="color:var(--muted); font-size:.88rem;">Replace this placeholder with a real photo from the institute.</p>
+    <button class="btn btn-ghost close">Close</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- navigation ---------------- */
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('[data-nav]');
+function goTo(name){
+  pages.forEach(p => p.classList.toggle('active', p.id === 'page-'+name));
+  document.querySelectorAll('nav.links button').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+navButtons.forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ---------------- data ---------------- */
+const COURSES = [
+  {id:'PCI-01', name:'Foundation (Class 6–8)', desc:'Building core concepts in Maths, Science and English early.', duration:'1 Year', fee:'On enquiry'},
+  {id:'PCI-02', name:'Board Prep (Class 9–10)', desc:'Focused board-pattern teaching with regular chapter tests.', duration:'1 Year', fee:'On enquiry'},
+  {id:'PCI-03', name:'Science & Commerce (11–12)', desc:'Stream-specific coaching aligned with board and entrance exams.', duration:'2 Years', fee:'On enquiry'},
+  {id:'PCI-04', name:'JEE Preparation', desc:'Physics, Chemistry and Maths for engineering entrance exams.', duration:'1–2 Years', fee:'On enquiry'},
+  {id:'PCI-05', name:'NEET Preparation', desc:'Physics, Chemistry and Biology for medical entrance exams.', duration:'1–2 Years', fee:'On enquiry'},
+  {id:'PCI-06', name:'CUET Preparation', desc:'Central university entrance exam coaching across subjects.', duration:'6–12 Months', fee:'On enquiry'},
+  {id:'PCI-07', name:'SSC Preparation', desc:'Staff Selection Commission exam coaching with test practice.', duration:'6–12 Months', fee:'On enquiry'},
+  {id:'PCI-08', name:'Banking Preparation', desc:'Bank PO/Clerk exam coaching — reasoning, quant, English.', duration:'6–12 Months', fee:'On enquiry'},
+  {id:'PCI-09', name:'Other Competitive Exams', desc:'Coaching for additional government and state-level exams.', duration:'Varies', fee:'On enquiry'},
+];
+
+function courseCard(c){
+  return `<div class="course-card">
+    <div class="top">
+      <span class="roll-no">COURSE NO. ${c.id}</span>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div class="meta">
+        <div><small>Duration</small><strong>${c.duration}</strong></div>
+        <div><small>Eligibility</small><strong>Enquire</strong></div>
+        <div><small>Fee</small><strong>${c.fee}</strong></div>
+      </div>
+    </div>
+    <div class="foot"><button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="goTo('admission')">Enroll</button></div>
+  </div>`;
+}
+document.getElementById('courseHomePreview').innerHTML = COURSES.slice(0,4).map(courseCard).join('');
+document.getElementById('coursesFull').innerHTML = COURSES.map(courseCard).join('');
+
+const FACULTY = Array.from({length:6}).map((_,i) => `PCI-F${String(i+1).padStart(2,'0')}`);
+document.getElementById('facultyGrid').innerHTML =
+  FACULTY.map(id => `<div class="faculty-card">
+    <div class="avatar-slot">👤</div>
+    <span class="roll-no">${id}</span>
+    <h3 style="margin-top:6px;">Faculty Name</h3>
+    <div class="subject">Subject</div>
+    <div class="meta-line">Qualification · Experience</div>
+  </div>`).join('') +
+  `<div class="faculty-note">Add your teachers here — name, subject, qualification, experience and a photo for each.</div>`;
+
+const TOPPERS = [
+  {cat:'board', rank:'RANK 01', name:'Topper Name', marks:'98.4%', cls:'Class 10 Board'},
+  {cat:'board', rank:'RANK 02', name:'Topper Name', marks:'97.8%', cls:'Class 12 Board'},
+  {cat:'jee', rank:'AIR 842', name:'Topper Name', marks:'99.1 %ile', cls:'JEE Main'},
+  {cat:'neet', rank:'AIR 1203', name:'Topper Name', marks:'662 / 720', cls:'NEET'},
+  {cat:'cuet', rank:'TOP 5%', name:'Topper Name', marks:'720 / 800', cls:'CUET'},
+  {cat:'jee', rank:'AIR 2110', name:'Topper Name', marks:'96.8 %ile', cls:'JEE Main'},
+  {cat:'board', rank:'RANK 03', name:'Topper Name', marks:'96.5%', cls:'Class 10 Board'},
+  {cat:'neet', rank:'AIR 3040', name:'Topper Name', marks:'631 / 720', cls:'NEET'},
+];
+function topperCard(t){
+  return `<div class="topper-card" data-cat="${t.cat}">
+    <div class="rank-badge">${t.rank}</div>
+    <div class="avatar-slot">👤</div>
+    <h3>${t.name}</h3>
+    <div class="marks">${t.marks}</div>
+    <div class="cls">${t.cls}</div>
+  </div>`;
+}
+function renderToppers(filter){
+  const list = filter === 'all' ? TOPPERS : TOPPERS.filter(t => t.cat === filter);
+  document.getElementById('topperGrid').innerHTML = list.map(topperCard).join('') ||
+    `<p style="color:var(--muted); grid-column:1/-1;">No entries yet in this category.</p>`;
+}
+renderToppers('all');
+document.querySelectorAll('#resultFilters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#resultFilters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderToppers(btn.dataset.filter);
+  });
+});
+
+const GALLERY = [
+  {cat:'campus', label:'Institute Building', h:170},
+  {cat:'campus', label:'Entrance Gate', h:120},
+  {cat:'classroom', label:'Classroom — Batch A', h:150},
+  {cat:'classroom', label:'Classroom — Batch B', h:190},
+  {cat:'events', label:'Annual Prize Distribution', h:140},
+  {cat:'events', label:'Independence Day Function', h:160},
+  {cat:'activities', label:'Doubt-Clearing Session', h:130},
+  {cat:'activities', label:'Weekly Test Day', h:175},
+  {cat:'campus', label:'Study Hall', h:145},
+  {cat:'classroom', label:'Classroom — Batch C', h:160},
+];
+function galTile(g){
+  return `<div class="gal-tile" data-cat="${g.cat}" style="height:${g.h}px;" onclick="openLightbox('${g.cat}','${g.label}')">
+    <span>📷<br>${g.label}</span>
+  </div>`;
+}
+function renderGallery(cat){
+  const list = cat === 'all' ? GALLERY : GALLERY.filter(g => g.cat === cat);
+  document.getElementById('galGrid').innerHTML = list.map(galTile).join('');
+}
+renderGallery('all');
+document.querySelectorAll('#galTabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#galTabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.cat);
+  });
+});
+function openLightbox(cat,label){
+  document.getElementById('lbCat').textContent = cat.charAt(0).toUpperCase()+cat.slice(1);
+  document.getElementById('lbTitle').textContent = label;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.querySelector('.lightbox .close').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox').addEventListener('click', e => { if(e.target.id==='lightbox') e.currentTarget.classList.remove('open'); });
+
+const BLOG = [
+  {tag:'Admissions', title:'Admissions Open for 2026', desc:'New batches for Class 6–12, JEE, NEET, CUET, SSC and Banking start soon. Seats are limited per batch.', date:'2026'},
+  {tag:'Announcement', title:'New Batch Starting Soon', desc:'A fresh batch for board and foundation students is being formed — enquire for timing and fee details.', date:'2026'},
+  {tag:'Exam Tips', title:'Building a Weekly Study Routine', desc:'Consistency beats last-minute cramming — how to structure revision across subjects each week.', date:'2026'},
+];
+document.getElementById('blogGrid').innerHTML = BLOG.map(b => `<div class="blog-card">
+  <span class="tag">${b.tag}</span>
+  <h3>${b.title}</h3>
+  <p>${b.desc}</p>
+  <span class="date">${b.date}</span>
+</div>`).join('');
+
+/* ---------------- stats counter ---------------- */
+const statEls = document.querySelectorAll('.stat .num');
+let counted = false;
+function animateStats(){
+  if(counted) return; counted = true;
+  statEls.forEach(el => {
+    const target = parseInt(el.dataset.count,10);
+    let cur = 0;
+    const step = Math.max(1, Math.round(target/40));
+    const t = setInterval(() => {
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(t); }
+      el.textContent = cur + (target > 50 ? '+' : '');
+    }, 25);
+  });
+}
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) animateStats(); });
+}, {threshold:.4});
+document.querySelectorAll('.stats').forEach(s => statObserver.observe(s));
+
+/* ---------------- reveal on scroll ---------------- */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:.15});
+document.querySelectorAll('.card, .course-card, .faculty-card, .topper-card, .blog-card, .director-card').forEach(el => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+});
+
+/* ---------------- forms ---------------- */
+document.getElementById('admissionForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('admissionSuccess').classList.add('show');
+  this.reset();
+});
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('contactSuccess').classList.add('show');
+  this.reset();
+});
+
+/* ---------------- back to top ---------------- */
+const fabTop = document.getElementById('fabTop');
+window.addEventListener('scroll', () => fabTop.classList.toggle('show', window.scrollY > 400));
+fabTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
